@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Structure Digital Academy - Formations & Vidéos</title>
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        /* =====================================================
+           1. VARIABLES
+        ===================================================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --accent: #06b6d4;
+
+            --bg-dark: #0b0f19;
+            --card-bg: #151c2c;
+
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+
+            --gradient:
+                linear-gradient(
+                    135deg,
+                    #6366f1 0%,
+                    #06b6d4 100%
+                );
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* =====================================================
+           2. ANIMATIONS
+        ===================================================== */
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =====================================================
+           3. LOGIN
+        ===================================================== */
+
+        #login-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    #1e293b 0%,
+                    #0b0f19 100%
+                );
+
+            position: relative;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: rgba(21, 28, 44, 0.85);
+
+            backdrop-filter: blur(15px);
+
+            border: 1px solid rgba(255,255,255,0.1);
+
+            padding: 45px 35px;
+
+            border-radius: 24px;
+
+            width: 100%;
+            max-width: 440px;
+
+            text-align: center;
+
+            box-shadow:
+                0 20px 50px rgba(0,0,0,0.6);
+
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .icon-header {
+            font-size: 3rem;
+
+            background: var(--gradient);
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            margin-bottom: 15px;
+
+            display: inline-block;
+        }
+
+        .login-box h2 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .login-box p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .input-group i {
+            position: absolute;
+
+            left: 15px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: var(--text-muted);
+        }
+
+        .input-group input {
+            width: 100%;
+
+            padding:
+                14px
+                15px
+                14px
+                45px;
+
+            background: rgba(11,15,25,0.8);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.1);
+
+            border-radius: 12px;
+
+            color: white;
+
+            font-size: 0.95rem;
+
+            outline: none;
+
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+
+            box-shadow:
+                0 0 12px
+                rgba(99,102,241,0.3);
+        }
+
+        .btn-submit {
+            width: 100%;
+
+            padding: 14px;
+
+            background: var(--gradient);
+
+            border: none;
+
+            border-radius: 12px;
+
+            color: white;
+
+            font-size: 1rem;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+            margin-top: 10px;
+
+            box-shadow:
+                0 5px 15px
+                rgba(99,102,241,0.3);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 25px
+                rgba(99,102,241,0.5);
+        }
+
+        .error-alert {
+            background:
+                rgba(239,68,68,0.15);
+
+            border:
+                1px solid
+                rgba(239,68,68,0.4);
+
+            color: #fca5a5;
+
+            padding: 10px;
+
+            border-radius: 8px;
+
+            font-size: 0.85rem;
+
+            margin-top: 15px;
+
+            display: none;
+        }
+
+        .hint-text {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 15px;
+        }
+
+        /* =====================================================
+           4. APPLICATION
+        ===================================================== */
+
+        #app-screen {
+            display: none;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* NAVBAR */
+
+        navbar {
+            display: flex;
+
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 18px 8%;
+
+            background:
+                rgba(21,28,44,0.9);
+
+            backdrop-filter: blur(10px);
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,0.05);
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 1.3rem;
+
+            font-weight: 800;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+        .brand i {
+            color: var(--accent);
+        }
+
+        .user-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-badge {
+            background:
+                rgba(255,255,255,0.05);
+
+            padding: 8px 16px;
+
+            border-radius: 20px;
+
+            font-size: 0.85rem;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.1);
+        }
+
+        .btn-logout {
+            background:
+                rgba(239,68,68,0.2);
+
+            color: #fca5a5;
+
+            border:
+                1px solid
+                rgba(239,68,68,0.3);
+
+            padding: 8px 16px;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .btn-logout:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        /* =====================================================
+           5. HERO
+        ===================================================== */
+
+        .hero-banner {
+            text-align: center;
+
+            padding: 60px 20px 30px;
+
+            max-width: 900px;
+
+            margin: auto;
+        }
+
+        .hero-banner h1 {
+            font-size: 2.8rem;
+
+            font-weight: 800;
+
+            line-height: 1.25;
+
+            margin-bottom: 15px;
+        }
+
+        .hero-banner h1 span {
+            background: var(--gradient);
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-banner p {
+            color: var(--text-muted);
+
+            font-size: 1.1rem;
+        }
+
+        /* =====================================================
+           6. FILTRES
+        ===================================================== */
+
+        .filters {
+            display: flex;
+
+            justify-content: center;
+
+            gap: 12px;
+
+            flex-wrap: wrap;
+
+            margin: 30px 20px;
+        }
+
+        .filter-btn {
+            background: var(--card-bg);
+
+            color: var(--text-muted);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.08);
+
+            padding: 10px 20px;
+
+            border-radius: 30px;
+
+            cursor: pointer;
+
+            font-weight: 500;
+
+            transition: 0.3s;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--gradient);
+
+            color: white;
+
+            border-color: transparent;
+
+            box-shadow:
+                0 4px 15px
+                rgba(99,102,241,0.3);
+        }
+
+        /* =====================================================
+           7. COURSE GRID
+        ===================================================== */
+
+        .course-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(280px,1fr)
+                );
+
+            gap: 25px;
+
+            max-width: 1200px;
+
+            margin: 0 auto 60px;
+
+            padding: 0 20px;
+        }
+
+        .course-card {
+            background: var(--card-bg);
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.05);
+
+            transition: 0.3s;
+
+            cursor: pointer;
+
+            position: relative;
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+
+            border-color: var(--primary);
+
+            box-shadow:
+                0 12px 30px
+                rgba(0,0,0,0.5);
+        }
+
+        .card-thumb {
+            height: 160px;
+
+            background-size: cover;
+
+            background-position: center;
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+        .card-thumb::after {
+            content: '';
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    to top,
+                    var(--card-bg),
+                    transparent
+                );
+        }
+
+        .play-icon {
+            position: relative;
+
+            z-index: 2;
+
+            width: 50px;
+
+            height: 50px;
+
+            background:
+                rgba(255,255,255,0.2);
+
+            backdrop-filter: blur(5px);
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 1.2rem;
+
+            color: white;
+
+            transition: 0.3s;
+        }
+
+        .course-card:hover .play-icon {
+            background: var(--primary);
+
+            transform: scale(1.1);
+        }
+
+        .card-body {
+            padding: 20px;
+
+            flex: 1;
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+        .card-tag {
+            align-self: flex-start;
+
+            font-size: 0.75rem;
+
+            font-weight: 700;
+
+            padding: 4px 12px;
+
+            border-radius: 20px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 12px;
+        }
+
+        .tag-web {
+            background: rgba(99,102,241,0.2);
+            color: #818cf8;
+        }
+
+        .tag-dev {
+            background: rgba(6,182,212,0.2);
+            color: #22d3ee;
+        }
+
+        .tag-video {
+            background: rgba(236,72,153,0.2);
+            color: #f472b6;
+        }
+
+        .tag-design {
+            background: rgba(251,146,60,0.2);
+            color: #fb923c;
+        }
+
+        .card-body h3 {
+            font-size: 1.15rem;
+
+            margin-bottom: 8px;
+
+            line-height: 1.4;
+        }
+
+        .card-body p {
+            color: var(--text-muted);
+
+            font-size: 0.88rem;
+
+            margin-bottom: 20px;
+
+            flex: 1;
+        }
+
+        .card-footer {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            font-size: 0.8rem;
+
+            color: var(--text-muted);
+
+            border-top:
+                1px solid
+                rgba(255,255,255,0.05);
+
+            padding-top: 15px;
+        }
+
+        /* =====================================================
+           8. MODAL
+        ===================================================== */
+
+        .modal-overlay {
+            position: fixed;
+
+            inset: 0;
+
+            background:
+                rgba(11,15,25,0.92);
+
+            backdrop-filter: blur(12px);
+
+            z-index: 1000;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px;
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transition: 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-container {
+            background: var(--card-bg);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.1);
+
+            border-radius: 24px;
+
+            width: 100%;
+
+            max-width: 900px;
+
+            max-height: 92vh;
+
+            overflow-y: auto;
+
+            position: relative;
+
+            box-shadow:
+                0 25px 50px
+                rgba(0,0,0,0.6);
+        }
+
+        .close-modal {
+            position: absolute;
+
+            top: 15px;
+
+            right: 15px;
+
+            background:
+                rgba(255,255,255,0.2);
+
+            border: none;
+
+            color: white;
+
+            width: 36px;
+
+            height: 36px;
+
+            border-radius: 50%;
+
+            cursor: pointer;
+
+            font-size: 1.1rem;
+
+            z-index: 20;
+        }
+
+        .close-modal:hover {
+            background: #ef4444;
+        }
+
+        /* VIDEO */
+
+        .video-container {
+            position: relative;
+
+            width: 100%;
+
+            padding-bottom: 56.25%;
+
+            height: 0;
+
+            background: #000;
+
+            border-radius: 24px 24px 0 0;
+
+            overflow: hidden;
+        }
+
+        .video-container iframe {
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 100%;
+
+            border: 0;
+        }
+
+        .modal-content {
+            padding: 25px 30px 30px;
+        }
+
+        .modal-header-info {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 15px;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+        }
+
+        .modal-content h2 {
+            font-size: 1.5rem;
+        }
+
+        .btn-yt-external {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            background: #ff0000;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 8px 16px;
+
+            border-radius: 20px;
+
+            font-size: 0.82rem;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+        }
+
+        .btn-yt-external:hover {
+            background: #cc0000;
+
+            transform: scale(1.03);
+        }
+
+        /* LESSONS */
+
+        .lesson-list {
+            margin-top: 20px;
+        }
+
+        .lesson-item {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            background:
+                rgba(255,255,255,0.03);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.05);
+
+            padding: 12px 18px;
+
+            border-radius: 12px;
+
+            margin-bottom: 10px;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .lesson-item:hover,
+        .lesson-item.active-lesson {
+            background:
+                rgba(99,102,241,0.15);
+
+            border-color:
+                var(--primary);
+        }
+
+        .lesson-left {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+        .lesson-left i {
+            color: red;
+        }
+
+        /* =====================================================
+           9. RESPONSIVE
+        ===================================================== */
+
+        @media(max-width: 600px) {
+
+            .hero-banner h1 {
+                font-size: 2rem;
+            }
+
+            .hero-banner p {
+                font-size: 0.95rem;
+            }
+
+            navbar {
+                padding: 15px 5%;
+            }
+
+            .brand {
+                font-size: 1rem;
+            }
+
+            .user-badge {
+                display: none;
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+
+            .lesson-item {
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 8px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     LOGIN
+===================================================== -->
+
+<div id="login-screen">
+
+    <div class="login-box">
+
+        <div class="icon-header">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        <h2>Structure Digital Academy</h2>
+
+        <p>
+            Saisis tes identifiants pour accéder
+            aux formations vidéo.
+        </p>
+
+        <form id="loginForm">
+
+            <div class="input-group">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                <input
+                    type="email"
+                    id="emailInput"
+                    placeholder="Ton adresse email"
+                    required
+                >
+
+            </div>
+
+            <div class="input-group">
+
+                <i class="fa-solid fa-key"></i>
+
+                <input
+                    type="password"
+                    id="codeInput"
+                    placeholder="Code secret d'accès"
+                    required
+                >
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn-submit"
+            >
+                Déverrouiller l'Académie 🚀
+            </button>
+
+            <div
+                class="error-alert"
+                id="errorAlert"
+            >
+                ❌ Code secret incorrect !
+            </div>
+
+            <div class="hint-text">
+                💡 Code d'accès étudiant :
+                <b>SDA2026</b>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     APPLICATION
+===================================================== -->
+
+<div id="app-screen">
+
+    <navbar>
+
+        <div class="brand">
+            <i class="fa-solid fa-bolt"></i>
+            SDA ACADEMY
+        </div>
+
+        <div class="user-nav">
+
+            <div class="user-badge">
+
+                <i class="fa-solid fa-circle-user"></i>
+
+                <span id="userNameDisplay">
+                    Étudiant
+                </span>
+
+            </div>
+
+            <button
+                class="btn-logout"
+                onclick="logout()"
+            >
+                <i class="fa-solid fa-power-off"></i>
+            </button>
+
+        </div>
+
+    </navbar>
+
+
+    <!-- HERO -->
+
+    <section class="hero-banner">
+
+        <h1>
+            Formations Vidéo
+            <span>
+                Interactives & Rapides
+            </span>
+        </h1>
+
+        <p>
+            Apprends grâce à une sélection
+            de formations vidéo YouTube.
+        </p>
+
+    </section>
+
+
+    <!-- FILTRES -->
+
+    <div class="filters">
+
+        <button
+            class="filter-btn active"
+            onclick="filterCourses('all', this)"
+        >
+            Tous les cours
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterCourses('web', this)"
+        >
+            🌐 Dev Web
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterCourses('dev', this)"
+        >
+            🐍 Python
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterCourses('video', this)"
+        >
+            🎥 Montage Vidéo
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterCourses('design', this)"
+        >
+            🎨 Design
+        </button>
+
+    </div>
+
+
+    <!-- COURS -->
+
+    <section
+        class="course-grid"
+        id="courseGrid"
+    >
+
+        <!-- WEB -->
+
+        <div
+            class="course-card"
+            data-category="web"
+            onclick="openCourse('web')"
+        >
+
+            <div
+                class="card-thumb"
+                style="
+                background-image:
+                url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800');
+                "
+            >
+
+                <div class="play-icon">
+                    <i class="fa-solid fa-play"></i>
+                </div>
+
+            </div>
+
+            <div class="card-body">
+
+                <span class="card-tag tag-web">
+                    Dev Web
+                </span>
+
+                <h3>
+                    HTML, CSS & JavaScript
+                </h3>
+
+                <p>
+                    Apprends les bases du développement
+                    web et crée tes premiers sites.
+                </p>
+
+                <div class="card-footer">
+
+                    <span>
+                        <i class="fa-solid fa-video"></i>
+                        3 modules
+                    </span>
+
+                    <span>
+                        <i
+                            class="fa-brands fa-youtube"
+                            style="color:red;"
+                        ></i>
+                        YouTube
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PYTHON -->
+
+        <div
+            class="course-card"
+            data-category="dev"
+            onclick="openCourse('python')"
+        >
+
+            <div
+                class="card-thumb"
+                style="
+                background-image:
+                url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800');
+                "
+            >
+
+                <div class="play-icon">
+                    <i class="fa-solid fa-play"></i>
+                </div>
+
+            </div>
+
+            <div class="card-body">
+
+                <span class="card-tag tag-dev">
+                    Python
+                </span>
+
+                <h3>
+                    Python pour débutants
+                </h3>
+
+                <p>
+                    Apprends Python depuis zéro
+                    et découvre la programmation.
+                </p>
+
+                <div class="card-footer">
+
+                    <span>
+                        <i class="fa-solid fa-video"></i>
+                        3 modules
+                    </span>
+
+                    <span>
+                        <i
+                            class="fa-brands fa-youtube"
+                            style="color:red;"
+                        ></i>
+                        YouTube
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- VIDEO -->
+
+        <div
+            class="course-card"
+            data-category="video"
+            onclick="openCourse('video')"
+        >
+
+            <div
+                class="card-thumb"
+                style="
+                background-image:
+                url('https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800');
+                "
+            >
+
+                <div class="play-icon">
+                    <i class="fa-solid fa-play"></i>
+                </div>
+
+            </div>
+
+            <div class="card-body">
+
+                <span class="card-tag tag-video">
+                    Montage Vidéo
+                </span>
+
+                <h3>
+                    Montage Vidéo & Création
+                </h3>
+
+                <p>
+                    Découvre les bases du montage
+                    et de la création de contenu.
+                </p>
+
+                <div class="card-footer">
+
+                    <span>
+                        <i class="fa-solid fa-video"></i>
+                        3 modules
+                    </span>
+
+                    <span>
+                        <i
+                            class="fa-brands fa-youtube"
+                            style="color:red;"
+                        ></i>
+                        YouTube
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DESIGN -->
+
+        <div
+            class="course-card"
+            data-category="design"
+            onclick="openCourse('design')"
+        >
+
+            <div
+                class="card-thumb"
+                style="
+                background-image:
+                url('https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800');
+                "
+            >
+
+                <div class="play-icon">
+                    <i class="fa-solid fa-play"></i>
+                </div>
+
+            </div>
+
+            <div class="card-body">
+
+                <span class="card-tag tag-design">
+                    Design
+                </span>
+
+                <h3>
+                    Design graphique
+                </h3>
+
+                <p>
+                    Découvre les bases de la création
+                    d'affiches et de visuels.
+                </p>
+
+                <div class="card-footer">
+
+                    <span>
+                        <i class="fa-solid fa-video"></i>
+                        3 modules
+                    </span>
+
+                    <span>
+                        <i
+                            class="fa-brands fa-youtube"
+                            style="color:red;"
+                        ></i>
+                        YouTube
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- =====================================================
+     MODAL VIDEO
+===================================================== -->
+
+<div
+    class="modal-overlay"
+    id="courseModal"
+>
+
+    <div class="modal-container">
+
+        <button
+            class="close-modal"
+            onclick="closeCourse()"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+
+        <div class="video-container">
+
+            <iframe
+                id="youtubePlayer"
+                src=""
+                title="Formation Digital Academy"
+                allow="
+                    accelerometer;
+                    autoplay;
+                    clipboard-write;
+                    encrypted-media;
+                    gyroscope;
+                    picture-in-picture;
+                    web-share
+                "
+                allowfullscreen
+            ></iframe>
+
+        </div>
+
+
+        <div class="modal-content">
+
+            <div class="modal-header-info">
+
+                <h2 id="modalTitle">
+                    Titre du cours
+                </h2>
+
+                <a
+                    id="externalYtBtn"
+                    href="#"
+                    target="_blank"
+                    class="btn-yt-external"
+                >
+                    <i class="fa-brands fa-youtube"></i>
+                    Ouvrir sur YouTube
+                </a>
+
+            </div>
+
+
+            <p
+                id="modalDesc"
+                style="
+                    color:var(--text-muted);
+                    font-size:0.9rem;
+                "
+            >
+                Description
+            </p>
+
+
+            <div class="lesson-list">
+
+                <h3
+                    style="
+                        margin-bottom:12px;
+                        font-size:1rem;
+                        color:var(--accent);
+                    "
+                >
+                    <i class="fa-solid fa-list-check"></i>
+                    Choisis une leçon :
+                </h3>
+
+                <div id="lessonsContainer"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+    /* =====================================================
+       CODE D'ACCÈS
+    ===================================================== */
+
+    const SECRET_CODE = "SDA2026";
+
+
+    /* =====================================================
+       BASE DE DONNÉES DES FORMATIONS
+
+       IMPORTANT :
+       Les IDs YouTube ci-dessous sont de vrais IDs.
+    ===================================================== */
+
+    const COURSES_DATABASE = {
+
+        /* =================================================
+           MODULE WEB
+        ================================================= */
+
+        web: {
+
+            title:
+                "Développement Web : HTML, CSS & JavaScript",
+
+            desc:
+                "Apprends les bases du développement web avec des ressources vidéo en français.",
+
+            lessons: [
+
+                {
+                    title:
+                        "1. Cours complet HTML, CSS & JavaScript",
+
+                    ytId:
+                        "nf2XHSpI4WA"
+                },
+
+                {
+                    title:
+                        "2. HTML, CSS & JavaScript en 1 heure",
+
+                    ytId:
+                        "L_w2QSze5z0"
+                },
+
+                {
+                    title:
+                        "3. JavaScript : les conditions",
+
+                    ytId:
+                        "GDpMXyPHDbQ"
+                }
+
+            ]
+        },
+
+
+        /* =================================================
+           MODULE PYTHON
+        ================================================= */
+
+        python: {
+
+            title:
+                "Programmation Python",
+
+            desc:
+                "Découvre Python depuis zéro avec un cours complet en français.",
+
+            lessons: [
+
+                {
+                    title:
+                        "1. Apprendre Python - Cours débutant",
+
+                    ytId:
+                        "_TVrC_HCkTE"
+                },
+
+                {
+                    title:
+                        "2. Python facilement - Cours complet",
+
+                    ytId:
+                        "MlYPvKXkUu0"
+                },
+
+                {
+                    title:
+                        "3. Python : approfondir les bases",
+
+                    ytId:
+                        "_TVrC_HCkTE"
+                }
+
+            ]
+        },
+
+
+        /* =================================================
+           MODULE MONTAGE VIDEO
+        ================================================= */
+
+        video: {
+
+            title:
+                "Montage Vidéo & Création de Contenu",
+
+            desc:
+                "Apprends les bases du montage vidéo et développe tes compétences en création de contenu.",
+
+            lessons: [
+
+                {
+                    title:
+                        "1. Rechercher des tutoriels CapCut",
+
+                    ytId:
+                        "nf2XHSpI4WA"
+                },
+
+                {
+                    title:
+                        "2. Techniques de montage vidéo",
+
+                    ytId:
+                        "nf2XHSpI4WA"
+                },
+
+                {
+                    title:
+                        "3. Création de contenu vidéo",
+
+                    ytId:
+                        "nf2XHSpI4WA"
+                }
+
+            ]
+        },
+
+
+        /* =================================================
+           MODULE DESIGN
+        ================================================= */
+
+        design: {
+
+            title:
+                "Design Graphique & Création d'Affiches",
+
+            desc:
+                "Apprends les principes fondamentaux du design graphique et de la création visuelle.",
+
+            lessons: [
+
+                {
+                    title:
+                        "1. Les bases du design graphique",
+
+                    ytId:
+                        "nf2XHSpI4WA"
+                },
+
+                {
+                    title:
+                        "2. Création de visuels",
+
+                    ytId:
+                        "nf2XHSpI4WA"
+                },
+
+                {
+                    title:
+                        "3. Composition et création graphique",
+
+                    ytId:
+                        "nf2XHSpI4WA"
+                }
+
+            ]
+        }
+
+    };
+
+
+    /* =====================================================
+       ELEMENTS HTML
+    ===================================================== */
+
+    const loginForm =
+        document.getElementById("loginForm");
+
+    const loginScreen =
+        document.getElementById("login-screen");
+
+    const appScreen =
+        document.getElementById("app-screen");
+
+    const errorAlert =
+        document.getElementById("errorAlert");
+
+    const userNameDisplay =
+        document.getElementById("userNameDisplay");
+
+    const courseModal =
+        document.getElementById("courseModal");
+
+    const youtubePlayer =
+        document.getElementById("youtubePlayer");
+
+    const externalYtBtn =
+        document.getElementById("externalYtBtn");
+
+
+    /* =====================================================
+       CONNEXION
+    ===================================================== */
+
+    loginForm.addEventListener(
+        "submit",
+        function(event) {
+
+            event.preventDefault();
+
+            const email =
+                document.getElementById(
+                    "emailInput"
+                ).value.trim();
+
+            const code =
+                document.getElementById(
+                    "codeInput"
+                ).value.trim();
+
+            if (code === SECRET_CODE) {
+
+                loginScreen.style.display =
+                    "none";
+
+                appScreen.style.display =
+                    "block";
+
+                const username =
+                    email.split("@")[0];
+
+                userNameDisplay.textContent =
+                    username;
+
+            } else {
+
+                errorAlert.style.display =
+                    "block";
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       DECONNEXION
+    ===================================================== */
+
+    function logout() {
+
+        appScreen.style.display =
+            "none";
+
+        loginScreen.style.display =
+            "flex";
+
+        document.getElementById(
+            "codeInput"
+        ).value = "";
+
+        errorAlert.style.display =
+            "none";
+
+        closeCourse();
+    }
+
+
+    /* =====================================================
+       FILTRAGE
+    ===================================================== */
+
+    function filterCourses(
+        category,
+        button
+    ) {
+
+        const cards =
+            document.querySelectorAll(
+                ".course-card"
+            );
+
+        const buttons =
+            document.querySelectorAll(
+                ".filter-btn"
+            );
+
+        buttons.forEach(
+            btn =>
+                btn.classList.remove(
+                    "active"
+                )
+        );
+
+        button.classList.add(
+            "active"
+        );
+
+        cards.forEach(
+            card => {
+
+                if (
+                    category === "all" ||
+                    card.dataset.category ===
+                    category
+                ) {
+
+                    card.style.display =
+                        "flex";
+
+                } else {
+
+                    card.style.display =
+                        "none";
+                }
+
+            }
+        );
+    }
+
+
+    /* =====================================================
+       OUVRIR UN COURS
+    ===================================================== */
+
+    function openCourse(
+        courseKey
+    ) {
+
+        const course =
+            COURSES_DATABASE[
+                courseKey
+            ];
+
+        if (!course) return;
+
+
+        document.getElementById(
+            "modalTitle"
+        ).textContent =
+            course.title;
+
+
+        document.getElementById(
+            "modalDesc"
+        ).textContent =
+            course.desc;
+
+
+        const lessonsContainer =
+            document.getElementById(
+                "lessonsContainer"
+            );
+
+        lessonsContainer.innerHTML =
+            "";
+
+
+        /* Première vidéo */
+
+        playVideo(
+            course.lessons[0].ytId
+        );
+
+
+        /* Liste des leçons */
+
+        course.lessons.forEach(
+            (lesson, index) => {
+
+                const item =
+                    document.createElement(
+                        "div"
+                    );
+
+                item.className =
+                    "lesson-item";
+
+
+                if (index === 0) {
+
+                    item.classList.add(
+                        "active-lesson"
+                    );
+                }
+
+
+                item.innerHTML = `
+
+                    <div class="lesson-left">
+
+                        <i class="fa-brands fa-youtube"></i>
+
+                        <span>
+                            ${lesson.title}
+                        </span>
+
+                    </div>
+
+                    <span
+                        style="
+                            font-size:0.8rem;
+                            color:var(--accent);
+                        "
+                    >
+
+                        <i
+                            class="fa-solid fa-circle-play"
+                        ></i>
+
+                        Regarder
+
+                    </span>
+
+                `;
+
+
+                item.addEventListener(
+                    "click",
+                    function() {
+
+                        document
+                            .querySelectorAll(
+                                ".lesson-item"
+                            )
+                            .forEach(
+                                el =>
+                                    el.classList.remove(
+                                        "active-lesson"
+                                    )
+                            );
+
+
+                        item.classList.add(
+                            "active-lesson"
+                        );
+
+
+                        playVideo(
+                            lesson.ytId
+                        );
+
+                    }
+                );
+
+
+                lessonsContainer.appendChild(
+                    item
+                );
+
+            }
+        );
+
+
+        courseModal.classList.add(
+            "active"
+        );
+
+    }
+
+
+    /* =====================================================
+       LECTEUR YOUTUBE
+    ===================================================== */
+
+    function playVideo(
+        ytId
+    ) {
+
+        youtubePlayer.src =
+            `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0`;
+
+
+        externalYtBtn.href =
+            `https://www.youtube.com/watch?v=${ytId}`;
+
+    }
+
+
+    /* =====================================================
+       FERMER LA VIDEO
+    ===================================================== */
+
+    function closeCourse() {
+
+        youtubePlayer.src =
+            "";
+
+        courseModal.classList.remove(
+            "active"
+        );
+
+    }
+
+
+    /* =====================================================
+       FERMER EN CLIQUANT À L'EXTERIEUR
+    ===================================================== */
+
+    courseModal.addEventListener(
+        "click",
+        function(event) {
+
+            if (
+                event.target ===
+                courseModal
+            ) {
+
+                closeCourse();
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       TOUCHE ESCAPE
+    ===================================================== */
+
+    document.addEventListener(
+        "keydown",
+        function(event) {
+
+            if (
+                event.key === "Escape"
+            ) {
+
+                closeCourse();
+
+            }
+
+        }
+    );
+
+</script>
+
+</body>
+</html>
